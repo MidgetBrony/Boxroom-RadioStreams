@@ -38,7 +38,6 @@ namespace BoxroomRadioStreams
             owner = radio;
             int token = ++generation;
             ModsPanel.ModsUi.ShowToast("Tuning: " + station.Name, 4f);
-            MelonLogger.Msg("[RadioStreams] Opening FMOD stream: " + station.Name + " (" + station.Url + ")");
             MelonCoroutines.Start(LoadStream(station, token));
         }
 
@@ -56,8 +55,6 @@ namespace BoxroomRadioStreams
             }
 
             float started = Time.realtimeSinceStartup;
-            uint lastPercent = uint.MaxValue;
-            OPENSTATE lastState = OPENSTATE.MAX;
             while (token == generation && Time.realtimeSinceStartup - started < 25f)
             {
                 result = pendingSound.getOpenState(out OPENSTATE state, out uint percent, out bool starving, out bool diskBusy);
@@ -65,12 +62,6 @@ namespace BoxroomRadioStreams
                 {
                     FailPending(station, pendingSound, token, "FMOD getOpenState returned " + result);
                     yield break;
-                }
-                if (percent != lastPercent || state != lastState)
-                {
-                    lastPercent = percent;
-                    lastState = state;
-                    MelonLogger.Msg("[RadioStreams] " + station.Name + " state=" + state + " buffer=" + percent + "%");
                 }
                 if (state == OPENSTATE.ERROR)
                 {
@@ -103,7 +94,6 @@ namespace BoxroomRadioStreams
                     streamChannel.set3DAttributes(ref fmodPosition, ref velocity);
                     streamChannel.set3DMinMaxDistance(1.5f, 18f);
                     streamChannel.setPaused(false);
-                    MelonLogger.Msg("[RadioStreams] Playback started: " + station.Name);
                     ModsPanel.ModsUi.ShowToast("Playing: " + station.Name, 4f);
                     yield break;
                 }

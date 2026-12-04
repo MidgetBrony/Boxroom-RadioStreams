@@ -1,6 +1,6 @@
 using MelonLoader;
 
-[assembly: MelonInfo(typeof(BoxroomRadioStreams.Core), "BOXROOM Radio Streams", "1.2.3", "MidgetBrony")]
+[assembly: MelonInfo(typeof(BoxroomRadioStreams.Core), "BOXROOM Radio Streams", "1.2.5", "MidgetBrony")]
 [assembly: MelonGame(null, "BOXROOM")]
 
 namespace BoxroomRadioStreams
@@ -15,7 +15,6 @@ namespace BoxroomRadioStreams
         public override void OnInitializeMelon()
         {
             StationStore.Initialize();
-            LoggerInstance.Msg("Radio Streams initialized. Shift-click a BOXROOM radio to choose a station.");
         }
     }
 }
